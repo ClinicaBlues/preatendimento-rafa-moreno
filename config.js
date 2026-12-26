@@ -28,11 +28,11 @@ window.PRE_CONFIG = {
   photoHero:  "img/sobre.jpg",
 
   // WhatsApp da clínica (só dígitos: 55 + DDD + número)
-  supportWhatsapp: "5531995979065",
+  supportWhatsapp: "5531982257002",
   // Para onde a ficha vai quando não há robô configurado
-  whatsappEnvio: "5531995979065",
+  whatsappEnvio: "5531982257002",
 
-  siteUrl: "https://rafaelmoreno.clinicablues.com.br/",
+  siteUrl: "https://drrafaelmoreno.cgs.tec.br/",
 
   // Link da política de privacidade (LGPD). Deixe "" se não houver.
   privacyUrl: ""

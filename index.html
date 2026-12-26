@@ -246,7 +246,7 @@ function STEPS(){ var a = S.a; return [
    {id:'exames', t:'Tem exames de imagem dessa região?', hint:'Pode marcar mais de um.', type:'multi', o:['Raio-X','Ressonância','Ultrassom','Tomografia','Nenhum exame']},
    {id:'cirurgiaInd', t:'Algum médico já indicou cirurgia para essa dor?', type:'one', req:1, o:[CIRURG_SIM,'Não','Já discutiram, mas não indicaram']},
    {show:function(){ return a.cirurgiaInd===CIRURG_SIM; }, id:'cirurgiaQual', t:'Qual cirurgia, e o que você pensa sobre ela?', type:'text', ph:'Ex.: Prótese de joelho. Quero saber se existe alternativa antes'},
-   {id:'expect', t:'O que você espera desta consulta?', hint:'Pode marcar mais de um.', type:'multi', req:1, o:['Entender a causa da minha dor','Aliviar a dor o quanto antes','Evitar ou adiar uma cirurgia','Conhecer tratamentos regenerativos','Infiltração guiada por ultrassom','Um plano com fisioterapia e reabilitação','Emagrecer para aliviar as articulações','Avaliar cannabis medicinal','Avaliação para cirurgia','Uma segunda opinião']}
+   {id:'expect', t:'O que você espera desta consulta?', hint:'Pode marcar mais de um.', type:'multi', req:1, o:['Entender a causa da minha dor','Aliviar a dor o quanto antes','Evitar ou adiar uma cirurgia','Conhecer tratamentos regenerativos','Infiltração guiada por ultrassom','Um plano com fisioterapia e reabilitação','Emagrecer para aliviar as articulações','Entender se a cannabis medicinal é indicada','Consulta sobre cirurgia','Uma segunda opinião']}
  ]},
  { k:'O que está em jogo', t:'Onde você quer <em>chegar</em>', lead:'Estas perguntas não são sobre sintomas, são sobre a sua vida. Elas ajudam o Dr. Rafael a montar um caminho do tamanho do que você precisa.', q:[
    {id:'deixouDeFazer', t:'O que a dor te impede de fazer hoje?', type:'area', req:1, ph:'Ex.: Caminhar com meu cachorro, jogar bola com meu neto, trabalhar o dia inteiro em pé…'},
@@ -254,8 +254,8 @@ function STEPS(){ var a = S.a; return [
    {id:'seisMeses', t:'Daqui a 6 meses, como você quer estar?', hint:'Imagine que deu certo. O que você voltou a fazer?', type:'area', req:1, ph:'Ex.: Caminhando sem dor, dormindo a noite inteira e de volta à academia…'},
    {id:'prontidao', t:'De 0 a 10, o quanto você se sente pronto(a) para começar um tratamento agora?', type:'scale', req:1, l:['ainda não','quero começar já']},
    {id:'conducao', t:'Depois da consulta, como você prefere ser conduzido(a)?', type:'big', req:1, o:[
-     ['Uma avaliação e orientação','Quero entender o meu caso e sair com as orientações principais.'],
-     ['Um tratamento direcionado','Quero tratar a dor com acompanhamento médico próximo, com procedimentos e reavaliações.'],
+     ['Uma consulta e orientação','Quero entender o meu caso e sair com as orientações principais.'],
+     ['Um tratamento direcionado','Quero tratar a dor com acompanhamento médico próximo, com procedimentos e retornos.'],
      ['Um programa completo','Quero o tratamento médico junto com uma equipe multidisciplinar (fisioterapia, nutrição e acompanhamento) para ter o melhor resultado.'],
      [NAO_SEI,'Prefiro ouvir o Dr. Rafael e decidir na consulta.'] ]},
    {id:'decide', t:'Quem decide sobre o seu tratamento junto com você?', type:'one', req:1, o:['Só eu','Eu e meu cônjuge','Eu e minha família','Outra pessoa']},
@@ -420,7 +420,7 @@ function scores(a){
 }
 function alerts(a, sc){
   var L=[];
-  if (sc.bandeiras.length) L.push(['r','Sinais de alerta: '+sc.bandeiras.join('; '),'Priorizar contato e avaliar necessidade de atendimento imediato.']);
+  if (sc.bandeiras.length) L.push(['r','Sinais de alerta: '+sc.bandeiras.join('; '),'Priorizar contato e verificar necessidade de atendimento imediato.']);
   if (typeof a.dorPior==='number' && a.dorPior>=8) L.push(['r','Dor intensa (pior da semana '+a.dorPior+'/10)','Considerar antecipar a consulta.']);
   if (sc.phq2Pos) L.push(['r','Rastreio de humor positivo (PHQ-2 = '+sc.phq2+'/6)','Dor crônica e humor se influenciam. Vale aprofundar na consulta (PHQ-9 completo).']);
   if (a.anticoag==='Sim') L.push(['w','Usa anticoagulante / antiagregante','Relevante para infiltrações e procedimentos.']);
@@ -429,7 +429,7 @@ function alerts(a, sc){
   if (a.gest && a.gest!=='Não') L.push(['w','Gestação / amamentação: '+a.gest,'Atenção a medicações e exames de imagem.']);
   if (has(a.tratou,'Remédio controlado para dor')) L.push(['w','Já usou remédio controlado para dor','Detalhar qual, dose e tempo de uso.']);
   if (a.cirurgiaInd==='Sim, já me indicaram cirurgia') L.push(['i','Cirurgia já indicada por outro médico', a.cirurgiaQual||'Possível busca de segunda opinião ou alternativa.']);
-  if (sc.imc && sc.imc>=30) L.push(['i','IMC '+String(sc.imc).replace('.',',')+' (relatado)','Carga articular: avaliar conexão com nutrologia no programa de tratamento.']);
+  if (sc.imc && sc.imc>=30) L.push(['i','IMC '+String(sc.imc).replace('.',',')+' (relatado)','Carga articular: considerar conexão com nutrologia no programa de tratamento.']);
   if (typeof a.prontidao==='number' && a.prontidao<=4) L.push(['i','Baixa prontidão para iniciar tratamento ('+a.prontidao+'/10)','Alinhar expectativa antes de propor um programa longo.']);
   if (a.decide && a.decide!=='Só eu') L.push(['i','Decisão compartilhada: '+a.decide, a.decidePresente ? 'Presente na consulta: '+a.decidePresente : '']);
   return L;
