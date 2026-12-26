@@ -1,6 +1,6 @@
 # Pré-consulta online · Dr. Rafael Moreno
 
-Publicada em https://preatendimentorafamoreno.clinicablues.com.br (GitHub Pages).
+Publicada em https://preatendimentodrrafaelmoreno.cgs.tec.br (GitHub Pages).
 Baseada no modelo do Dr. Ariel, adaptada para dor musculoesquelética.
 
 - `config.js` – único arquivo de ajuste do dia a dia (contatos, fotos, robô de e-mail).
